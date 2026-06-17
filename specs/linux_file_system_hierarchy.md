@@ -513,17 +513,19 @@ correctly find their binaries.
 
 ### `/lib/`
 
-This compatibility symlink points to `/usr/lib/`,
-ensuring that programs referencing this legacy path
-correctly find their resources.
+A symlink required for the correct execution of binaries specifying
+the dynamic loader with a path starting with `/lib/`.
+It must point to the directory containing those linkers (`/usr/lib/`).
 
 ### `/lib64/`
 
-On some architecture ABIs, this compatibility symlink points to `$libdir`,
-ensuring that binaries referencing this legacy path
-correctly find their dynamic loader.
-This symlink only exists on architectures whose ABI
-places the dynamic loader in this path.
+A symlink required for the correct execution of binaries specifying
+the dynamic loader with a path starting with `/lib64/`.
+It must point to the directory containing those linkers
+(usually `/usr/lib/` or `/usr/lib64/`).
+
+This symlink may not exist on architectures whose ABI
+does not place the dynamic loader in this path.
 
 ### `/var/run/`
 
