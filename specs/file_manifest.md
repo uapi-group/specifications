@@ -892,6 +892,9 @@ field). If unspecified, defaults to `good`. If set to `revoked` the
 file SHOULD NOT be considered anymore for automatic consumption by the
 client, and if a client already acquired it before it SHOULD consider
 removing it again or otherwise ensure it's not used anymore.
+If a directory file object is revoked, then all file objects within it
+are revoked implicitly too. This specifically means that a revoked
+root directory object revokes the whole manifest file.
 
 ## Extended Attribute Value Object
 
@@ -1182,6 +1185,9 @@ complete names achieves. If no name contains a slash, the mapping is
 
 When acquiring a file listed in a UAPI.16 File Manifest from a web
 service, the following logic should be implemented.
+Steps 1 to 3 apply to the file object as well as to the root file
+object and to the file objects of all directories the file is located
+in (see above).
 
 1. If `validity` is set to `revoked`, the download SHOULD immediately
    fail.
