@@ -267,6 +267,12 @@ A record, i.e. the bytes from its record separator up to the next
 record separator, MUST NOT be larger than 4 MiB. Consumers MUST accept
 records within this limit, and MAY refuse larger ones.
 
+A record separator followed only by whitespace (space, horizontal tab,
+line feed, or carriage return) up to the next record separator, or
+directly by another record separator, is an empty record that carries
+no object. Generators MUST NOT write such records, and consumers MUST
+refuse manifests that contain them.
+
 Sizes, offsets and timestamps shall use non-negative integer
 [JSON](https://www.rfc-editor.org/rfc/rfc8259) numbers, written as
 decimal digits without sign, fraction or exponent, and MAY use values
@@ -1127,7 +1133,9 @@ the `openpgp` mechanism this is the binary signature (i.e. without
 
 The cryptographic signature MUST cover the exact, complete binary data
 of the JSON-SEQ sequence up to (but not including) the ASCII RS (0x1e)
-byte immediately preceding the *first* signature object.
+byte immediately preceding the *first* signature object. That includes
+all record separators and whitespace among those bytes: nothing is
+skipped or normalized.
 
 If multiple signatures are provided, a tool processing manifest files
 may freely pick *one* of them to authenticate the manifest file, and
