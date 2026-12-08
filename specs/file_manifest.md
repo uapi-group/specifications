@@ -1153,6 +1153,13 @@ A signature does not indicate what it was made for, so whoever gets
 such a key to sign the bytes of a manifest, or their digest, gets a
 valid signature of that manifest.
 
+A valid signature does not mean that a manifest is current, or that it
+was made for the consumer that reads it: an older manifest, or one for
+another product signed with the same key, verifies just as well. A
+manifest that is meant to expire sets `validUntilUSec` on its root file
+object. Anything beyond that is left to consumers, which can keep track
+of what they accepted, and to signers, which can use a key per product.
+
 If multiple signatures are provided, a tool processing manifest files
 may freely pick *one* of them to authenticate the manifest file, and
 ignore all others. Which one it picks is up to the tool, but SHOULD
