@@ -1125,6 +1125,13 @@ formatted in lowercase hexadecimal characters. The `key` field may be
 used to optimize searching for the right key to authenticate with, but
 its inclusion is OPTIONAL.
 
+Signatures do not cover the signature objects themselves. Their
+`mechanism`, their `key`, and any extension fields can be added,
+changed, or removed without invalidating a signature, so consumers MUST
+NOT let them change what a verified manifest means. Information that a
+signature is meant to vouch for belongs in the signed part, for example
+in the root file object.
+
 The `data` field contains the signature data in Base64 encoding
 (either alphabet, as for the `literal` field of contents objects). For
 the `openpgp` mechanism this is the binary signature (i.e. without
