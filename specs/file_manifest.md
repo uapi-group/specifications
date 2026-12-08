@@ -1147,6 +1147,12 @@ byte immediately preceding the *first* signature object. That includes
 all record separators and whitespace among those bytes: nothing is
 skipped or normalized.
 
+A key that signs manifests SHOULD NOT also sign data or digests that
+others choose, as a service that signs submitted build artifacts does.
+A signature does not indicate what it was made for, so whoever gets
+such a key to sign the bytes of a manifest, or their digest, gets a
+valid signature of that manifest.
+
 If multiple signatures are provided, a tool processing manifest files
 may freely pick *one* of them to authenticate the manifest file, and
 ignore all others. Which one it picks is up to the tool, but SHOULD
