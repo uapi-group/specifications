@@ -1360,7 +1360,19 @@ Additional fields MAY be defined freely by implementors. Each such
 extension field MUST be named in the style of `x<Vendor>Foobar` to
 minimize risk of conflicts. For example `xAmutableFrobnicate` or
 `xMyAwesomeProjectEfficiencyVector`. When reading, implementations MUST
-ignore any fields they do not recognize.
+ignore any fields they do not recognize, with two exceptions. Keys are
+compared octet by octet, like all strings, but some JSON parsers match
+keys to fields without regard to case. So a JSON object for which this
+specification defines keys MUST NOT contain a key that is not one of
+those keys, but equals one of them when ASCII letters are compared
+without regard to case, such as `Size` or `SIZE` for `size`. Some of
+these parsers also take characters beyond ASCII for ASCII letters, so
+all keys of such an object, including the names of extension fields,
+MUST only contain ASCII characters (0…127). Consumers MUST refuse
+manifests that break either rule, even where they would otherwise
+ignore a key they do not recognize. This does not apply to JSON objects
+for which this specification defines no keys, such as `httpHeaders` and
+the namespace objects of `extendedAttributes`, whose keys are data.
 
 Additional objects MAY be inserted at any place in the JSON-SEQ
 sequence, except in front of the first (i.e. root file) object or
