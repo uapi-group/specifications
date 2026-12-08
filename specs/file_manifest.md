@@ -1128,8 +1128,11 @@ its inclusion is OPTIONAL.
 The `data` field contains the signature data in Base64 encoding
 (either alphabet, as for the `literal` field of contents objects). For
 the `openpgp` mechanism this is the binary signature (i.e. without
-[ASCII armor](https://www.rfc-editor.org/rfc/rfc9580#section-6)). For
-`pkcs7` this is the binary signature in DER.
+[ASCII armor](https://www.rfc-editor.org/rfc/rfc9580#section-6)). It
+MUST be a signature of a binary document (signature type 0x00, see
+[RFC 9580](https://www.rfc-editor.org/rfc/rfc9580#section-5.2.1)), and
+consumers MUST refuse any other signature type. For `pkcs7` this is the
+binary signature in DER.
 
 The cryptographic signature MUST cover the exact, complete binary data
 of the JSON-SEQ sequence up to (but not including) the ASCII RS (0x1e)
