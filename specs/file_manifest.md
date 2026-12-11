@@ -312,6 +312,12 @@ A record, i.e. the bytes from its record separator up to the next
 record separator, MUST NOT be larger than 4 MiB. Consumers MUST accept
 records within this limit, and MAY refuse larger ones.
 
+A record separator followed only by whitespace (space, horizontal tab,
+line feed, or carriage return) up to the next record separator, or
+directly by another record separator, is an empty record that carries
+no object. Generators MUST NOT write such records, and consumers MUST
+refuse manifests that contain them.
+
 Sizes, offsets and timestamps shall use non-negative integer
 [JSON](https://www.rfc-editor.org/rfc/rfc8259) numbers, written as
 decimal digits without sign, fraction or exponent, and MAY use values
@@ -1205,15 +1211,40 @@ formatted in lowercase hexadecimal characters. The `key` field may be
 used to optimize searching for the right key to authenticate with, but
 its inclusion is OPTIONAL.
 
+Signatures do not cover the signature objects themselves. Their
+`mechanism`, their `key`, and any extension fields can be added,
+changed, or removed without invalidating a signature, so consumers MUST
+NOT let them change what a verified manifest means. Information that a
+signature is meant to vouch for belongs in the signed part, for example
+in the root file object.
+
 The `data` field contains the signature data in Base64 encoding
 (either alphabet, as for the `literal` field of contents objects). For
 the `openpgp` mechanism this is the binary signature (i.e. without
-[ASCII armor](https://www.rfc-editor.org/rfc/rfc9580#section-6)). For
-`pkcs7` this is the binary signature in DER.
+[ASCII armor](https://www.rfc-editor.org/rfc/rfc9580#section-6)). It
+MUST be a signature of a binary document (signature type 0x00, see
+[RFC 9580](https://www.rfc-editor.org/rfc/rfc9580#section-5.2.1)), and
+consumers MUST refuse any other signature type. For `pkcs7` this is the
+binary signature in DER.
 
 The cryptographic signature MUST cover the exact, complete binary data
 of the JSON-SEQ sequence up to (but not including) the ASCII RS (0x1e)
-byte immediately preceding the *first* signature object.
+byte immediately preceding the *first* signature object. That includes
+all record separators and whitespace among those bytes: nothing is
+skipped or normalized.
+
+A key that signs manifests SHOULD NOT also sign data or digests that
+others choose, as a service that signs submitted build artifacts does.
+A signature does not indicate what it was made for, so whoever gets
+such a key to sign the bytes of a manifest, or their digest, gets a
+valid signature of that manifest.
+
+A valid signature does not mean that a manifest is current, or that it
+was made for the consumer that reads it: an older manifest, or one for
+another product signed with the same key, verifies just as well. A
+manifest that is meant to expire sets `validUntilUSec` on its root file
+object. Anything beyond that is left to consumers, which can keep track
+of what they accepted, and to signers, which can use a key per product.
 
 If multiple signatures are provided, a tool processing manifest files
 may freely pick *one* of them to authenticate the manifest file, and
@@ -1432,7 +1463,19 @@ Additional fields MAY be defined freely by implementors. Each such
 extension field MUST be named in the style of `x<Vendor>Foobar` to
 minimize risk of conflicts. For example `xAmutableFrobnicate` or
 `xMyAwesomeProjectEfficiencyVector`. When reading, implementations MUST
-ignore any fields they do not recognize.
+ignore any fields they do not recognize, with two exceptions. Keys are
+compared octet by octet, like all strings, but some JSON parsers match
+keys to fields without regard to case. So a JSON object for which this
+specification defines keys MUST NOT contain a key that is not one of
+those keys, but equals one of them when ASCII letters are compared
+without regard to case, such as `Size` or `SIZE` for `size`. Some of
+these parsers also take characters beyond ASCII for ASCII letters, so
+all keys of such an object, including the names of extension fields,
+MUST only contain ASCII characters (0…127). Consumers MUST refuse
+manifests that break either rule, even where they would otherwise
+ignore a key they do not recognize. This does not apply to JSON objects
+for which this specification defines no keys, such as `httpHeaders` and
+the namespace objects of `extendedAttributes`, whose keys are data.
 
 Additional objects MAY be inserted at any place in the JSON-SEQ
 sequence, except in front of the first (i.e. root file) object or
