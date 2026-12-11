@@ -1471,8 +1471,8 @@ those keys, but equals one of them when ASCII letters are compared
 without regard to case, such as `Size` or `SIZE` for `size`. Some of
 these parsers also take characters beyond ASCII for ASCII letters, so
 all keys of such an object, including the names of extension fields,
-MUST only contain ASCII characters (0…127). Consumers MUST refuse
-manifests that break either rule, even where they would otherwise
+MUST only contain printable ASCII characters (32…126). Consumers MUST
+refuse manifests that break either rule, even where they would otherwise
 ignore a key they do not recognize. This does not apply to JSON objects
 for which this specification defines no keys, such as `httpHeaders` and
 the namespace objects of `extendedAttributes`, whose keys are data.
