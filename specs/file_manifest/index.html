@@ -2,7 +2,7 @@
 This manifest file format is inspired by the traditional UNIX SHA256SUMS and BSD mtree(5) file formats, but has various additional features, among them:
 "><meta name=theme-color media="(prefers-color-scheme: light)" content="#ffffff"><meta name=theme-color media="(prefers-color-scheme: dark)" content="#343a40"><meta name=color-scheme content="light dark"><meta property="og:url" content="https://uapi-group.org/specifications/specs/file_manifest/"><meta property="og:site_name" content="UAPI Group Specifications"><meta property="og:title" content="UAPI.16 File Manifest"><meta property="og:description" content="UAPI.16 File Manifest# Version Changes 0.1 Initial Release This document describes a textual file manifest format that describes a collection of resources (or “blobs”). These resources may potentially be acquired over the network or stored on a disk. In particular, it can represent the properties of files arranged in a POSIX file system tree as well as partitions in a GPT partition table.
 This manifest file format is inspired by the traditional UNIX SHA256SUMS and BSD mtree(5) file formats, but has various additional features, among them:"><meta property="og:locale" content="en_us"><meta property="og:type" content="article"><meta property="article:section" content="specs"><meta itemprop=name content="UAPI.16 File Manifest"><meta itemprop=description content="UAPI.16 File Manifest# Version Changes 0.1 Initial Release This document describes a textual file manifest format that describes a collection of resources (or “blobs”). These resources may potentially be acquired over the network or stored on a disk. In particular, it can represent the properties of files arranged in a POSIX file system tree as well as partitions in a GPT partition table.
-This manifest file format is inspired by the traditional UNIX SHA256SUMS and BSD mtree(5) file formats, but has various additional features, among them:"><meta itemprop=wordCount content="11315"><title>UAPI.16 File Manifest | UAPI Group Specifications</title><link rel=icon href=/specifications/favicon.png><link rel=manifest href=/specifications/manifest.json><link rel=canonical href=https://uapi-group.org/specifications/specs/file_manifest/><link rel=stylesheet href=/specifications/book.min.6e0e4905af9f431e4a07d14b16ee4d5d1e90da19ad2b6d9d1d2aa2da9757473d.css integrity="sha256-bg5JBa+fQx5KB9FLFu5NXR6Q2hmtK22dHSqi2pdXRz0=" crossorigin=anonymous><script defer src=/specifications/fuse.min.js></script><script defer src=/specifications/en.search.min.2acfff5de144b9f3d9f46a857131ced3fd65398b6dfb5456eeba6adcc04ba4f3.js integrity="sha256-Ks//XeFEufPZ9GqFcTHO0/1lOYtt+1RW7rpq3MBLpPM=" crossorigin=anonymous></script></head><body dir=ltr class="book-kind-page book-type-specs book-layout-default"><input type=checkbox class="hidden toggle" id=menu-control>
+This manifest file format is inspired by the traditional UNIX SHA256SUMS and BSD mtree(5) file formats, but has various additional features, among them:"><meta itemprop=wordCount content="11741"><title>UAPI.16 File Manifest | UAPI Group Specifications</title><link rel=icon href=/specifications/favicon.png><link rel=manifest href=/specifications/manifest.json><link rel=canonical href=https://uapi-group.org/specifications/specs/file_manifest/><link rel=stylesheet href=/specifications/book.min.6e0e4905af9f431e4a07d14b16ee4d5d1e90da19ad2b6d9d1d2aa2da9757473d.css integrity="sha256-bg5JBa+fQx5KB9FLFu5NXR6Q2hmtK22dHSqi2pdXRz0=" crossorigin=anonymous><script defer src=/specifications/fuse.min.js></script><script defer src=/specifications/en.search.min.c4aad3695a811482dcc7a1d6820aadea9def14b6c2bf81f5907e14091aaf8f39.js integrity="sha256-xKrTaVqBFILcx6HWggqt6p3vFLbCv4H1kH4UCRqvjzk=" crossorigin=anonymous></script></head><body dir=ltr class="book-kind-page book-type-specs book-layout-default"><input type=checkbox class="hidden toggle" id=menu-control>
 <input type=checkbox class="hidden toggle" id=toc-control><main class="container flex"><aside class=book-menu><div class=book-menu-content><nav><h2 class=book-brand><a class="flex align-center" href=/specifications/><span>UAPI Group Specifications</span></a></h2><div class="book-search hidden"><input id=book-search-input type=text placeholder=Search aria-label=Search maxlength=64 data-hotkeys=s/><div class="book-search-spinner hidden"></div><ul id=book-search-results></ul></div><script>document.querySelector(".book-search").classList.remove("hidden")</script><ul><li><a href=/>⬅️ Back to top</a></li></ul><ul><li><a>Specifications</a><ul><li><a href=/specifications/specs/boot_loader_specification/>UAPI.1 Boot Loader Specification</a></li><li><a href=/specifications/specs/discoverable_partitions_specification/>UAPI.2 Discoverable Partitions Specification</a></li><li><a href=/specifications/specs/discoverable_disk_image/>UAPI.3 Discoverable Disk Images</a></li><li><a href=/specifications/specs/extension_image/>UAPI.4 Extension Images</a></li><li><a href=/specifications/specs/unified_kernel_image/>UAPI.5 Unified Kernel Images</a></li><li><a href=/specifications/specs/configuration_files_specification/>UAPI.6 Configuration Files Specification</a></li><li><a href=/specifications/specs/linux_tpm_pcr_registry/>UAPI.7 Linux TPM PCR Registry</a></li><li><a href=/specifications/specs/package_metadata_for_executable_files/>UAPI.8 Package Metadata for Executable Files</a></li><li><a href=/specifications/specs/linux_file_system_hierarchy/>UAPI.9 Linux File System Hierarchy</a></li><li><a href=/specifications/specs/version_format_specification/>UAPI.10 Version Format Specification</a></li><li><a href=/specifications/specs/file_hierarchy_for_the_verification_of_os_artifacts/>UAPI.11 File Hierarchy for the Verification of OS Artifacts (VOA)</a></li><li><a href=/specifications/specs/elf_dlopen_metadata/>UAPI.12 dlopen() Metadata for ELF Files</a></li><li><a href=/specifications/specs/vmclock/>UAPI.13 VMClock</a></li><li><a href=/specifications/specs/vmgenid/>UAPI.14 VMGenID</a></li><li><a href=/specifications/specs/osc_context/>UAPI.15 OSC 3008: Hierarchical Context Signalling</a></li><li><a href=/specifications/specs/file_manifest/ class=active>UAPI.16 File Manifest</a></li><li><a href=/specifications/specs/cli_introspection/>UAPI.18 CLI-Introspection Specification [DRAFT]</a></li><li><a href=/specifications/specs/linux_tpm_nvindex_registry/>UAPI.19 Linux TPM NV Index Registry</a></li><li><a href=/specifications/specs/varlink/>UAPI.20 Varlink IPC</a></li></ul></li></ul><ul><li><a href=https://github.com/uapi-group/specifications target=_blank rel=noopener>Collaborate on Github</a></li></ul></nav><script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script></div></aside><div class=book-page><header class="book-header hidden"><div class="flex align-center justify-between"><label for=menu-control><img src=/specifications/icons/menu.svg class=book-icon alt=Menu></label><h3>UAPI.16 File Manifest</h3><label for=toc-control><img src=/specifications/icons/toc.svg class=book-icon alt="Table of Contents"></label></div><aside class=hidden><nav id=TableOfContents><ul><li><a href=#terminology>Terminology</a></li><li><a href=#manifest-file-name-and-media-type>Manifest File Name and Media Type</a></li><li><a href=#general-structure>General Structure</a></li><li><a href=#file-object>File Object</a><ul><li><a href=#fields>Fields</a></li></ul></li><li><a href=#extended-attribute-value-object>Extended Attribute Value Object</a><ul><li><a href=#fields-1>Fields</a></li></ul></li><li><a href=#out-of-scope>Out of Scope</a></li><li><a href=#contents-object>Contents Object</a><ul><li><a href=#fields-2>Fields</a></li></ul></li><li><a href=#signature-objects>Signature Objects</a><ul><li><a href=#fields-3>Fields</a></li></ul></li><li><a href=#trailer-objects>Trailer Objects</a><ul><li><a href=#fields-4>Fields</a></li></ul></li><li><a href=#compression>Compression</a></li><li><a href=#relationship-to-sha256sums>Relationship to SHA256SUMS</a></li><li><a href=#acquiring-a-file-remotely>Acquiring a File Remotely</a></li><li><a href=#contents-source-considerations>Contents Source Considerations</a></li><li><a href=#reproducibility>Reproducibility</a></li><li><a href=#extensibility>Extensibility</a></li><li><a href=#future-revisions>Future Revisions</a></li><li><a href=#example>Example</a></li></ul></nav></aside></header><article class="markdown book-article"><h1 id=uapi16-file-manifest>UAPI.16 File Manifest<a class=anchor href=#uapi16-file-manifest>#</a></h1><table><thead><tr><th>Version</th><th>Changes</th></tr></thead><tbody><tr><td>0.1</td><td>Initial Release</td></tr></tbody></table><p>This document describes a textual file manifest format that describes
 a collection of resources (or &ldquo;blobs&rdquo;). These resources may
 potentially be acquired over the network or stored on a disk. In
@@ -203,7 +203,11 @@ trailer object is invalid, and MUST result in a parse failure.</p><pre tabindex=
 └─────────────────────────────────────────────────────────┘</code></pre><p>A manifest MUST consist of at least the root file object and the
 trailer object, the file and signature objects are optional.</p><p>A record, i.e. the bytes from its record separator up to the next
 record separator, MUST NOT be larger than 4 MiB. Consumers MUST accept
-records within this limit, and MAY refuse larger ones.</p><p>Sizes, offsets and timestamps shall use non-negative integer
+records within this limit, and MAY refuse larger ones.</p><p>A record separator followed only by whitespace (space, horizontal tab,
+line feed, or carriage return) up to the next record separator, or
+directly by another record separator, is an empty record that carries
+no object. Generators MUST NOT write such records, and consumers MUST
+refuse manifests that contain them.</p><p>Sizes, offsets and timestamps shall use non-negative integer
 <a href=https://www.rfc-editor.org/rfc/rfc8259>JSON</a> numbers, written as
 decimal digits without sign, fraction or exponent, and MAY use values
 above 2⁵³. Note that <code>mTimeNSec</code> is above 2⁵³ for every point in time
@@ -833,13 +837,32 @@ the SHA256 hash of the signing key&rsquo;s
 <a href=https://www.itu.int/rec/T-REC-X.690>DER</a> form,
 formatted in lowercase hexadecimal characters. The <code>key</code> field may be
 used to optimize searching for the right key to authenticate with, but
-its inclusion is OPTIONAL.</p><p>The <code>data</code> field contains the signature data in Base64 encoding
+its inclusion is OPTIONAL.</p><p>Signatures do not cover the signature objects themselves. Their
+<code>mechanism</code>, their <code>key</code>, and any extension fields can be added,
+changed, or removed without invalidating a signature, so consumers MUST
+NOT let them change what a verified manifest means. Information that a
+signature is meant to vouch for belongs in the signed part, for example
+in the root file object.</p><p>The <code>data</code> field contains the signature data in Base64 encoding
 (either alphabet, as for the <code>literal</code> field of contents objects). For
 the <code>openpgp</code> mechanism this is the binary signature (i.e. without
-<a href=https://www.rfc-editor.org/rfc/rfc9580#section-6>ASCII armor</a>). For
-<code>pkcs7</code> this is the binary signature in DER.</p><p>The cryptographic signature MUST cover the exact, complete binary data
+<a href=https://www.rfc-editor.org/rfc/rfc9580#section-6>ASCII armor</a>). It
+MUST be a signature of a binary document (signature type 0x00, see
+<a href=https://www.rfc-editor.org/rfc/rfc9580#section-5.2.1>RFC 9580</a>), and
+consumers MUST refuse any other signature type. For <code>pkcs7</code> this is the
+binary signature in DER.</p><p>The cryptographic signature MUST cover the exact, complete binary data
 of the JSON-SEQ sequence up to (but not including) the ASCII RS (0x1e)
-byte immediately preceding the <em>first</em> signature object.</p><p>If multiple signatures are provided, a tool processing manifest files
+byte immediately preceding the <em>first</em> signature object. That includes
+all record separators and whitespace among those bytes: nothing is
+skipped or normalized.</p><p>A key that signs manifests SHOULD NOT also sign data or digests that
+others choose, as a service that signs submitted build artifacts does.
+A signature does not indicate what it was made for, so whoever gets
+such a key to sign the bytes of a manifest, or their digest, gets a
+valid signature of that manifest.</p><p>A valid signature does not mean that a manifest is current, or that it
+was made for the consumer that reads it: an older manifest, or one for
+another product signed with the same key, verifies just as well. A
+manifest that is meant to expire sets <code>validUntilUSec</code> on its root file
+object. Anything beyond that is left to consumers, which can keep track
+of what they accepted, and to signers, which can use a key per product.</p><p>If multiple signatures are provided, a tool processing manifest files
 may freely pick <em>one</em> of them to authenticate the manifest file, and
 ignore all others. Which one it picks is up to the tool, but SHOULD
 typically be dependent on locally supported mechanisms and recognized
@@ -968,7 +991,19 @@ namespace objects SHOULD be sorted in the ordering of strings
 extension field MUST be named in the style of <code>x&lt;Vendor>Foobar</code> to
 minimize risk of conflicts. For example <code>xAmutableFrobnicate</code> or
 <code>xMyAwesomeProjectEfficiencyVector</code>. When reading, implementations MUST
-ignore any fields they do not recognize.</p><p>Additional objects MAY be inserted at any place in the JSON-SEQ
+ignore any fields they do not recognize, with two exceptions. Keys are
+compared octet by octet, like all strings, but some JSON parsers match
+keys to fields without regard to case. So a JSON object for which this
+specification defines keys MUST NOT contain a key that is not one of
+those keys, but equals one of them when ASCII letters are compared
+without regard to case, such as <code>Size</code> or <code>SIZE</code> for <code>size</code>. Some of
+these parsers also take characters beyond ASCII for ASCII letters, so
+all keys of such an object, including the names of extension fields,
+MUST only contain ASCII characters (0…127). Consumers MUST refuse
+manifests that break either rule, even where they would otherwise
+ignore a key they do not recognize. This does not apply to JSON objects
+for which this specification defines no keys, such as <code>httpHeaders</code> and
+the namespace objects of <code>extendedAttributes</code>, whose keys are data.</p><p>Additional objects MAY be inserted at any place in the JSON-SEQ
 sequence, except in front of the first (i.e. root file) object or
 after the last (i.e. trailer) object. They MUST be marked via a
 <code>mediaType</code> field, that describes what the object contains. When
