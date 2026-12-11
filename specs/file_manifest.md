@@ -174,10 +174,19 @@ of every directory in the code point ordering, and MUST declare it
 (see the `order` field of the root file object below). This does not
 apply to manifests of a GPT partition table. A consumer that creates
 a file system or an archive from a manifest, or places its file
-objects in an existing one, MAY refuse a manifest that is not in the
-code point ordering, rather than sort its file objects. Such a
-consumer MAY also refuse a manifest that does not declare the
-code point ordering, even if its file objects are in it.
+objects in an existing one, SHOULD refuse a manifest that does not
+declare the code point ordering, rather than sort its file objects,
+even if its file objects happen to be in it. Such a consumer SHOULD
+also refuse a manifest that is not complete (i.e. has the `complete`
+field of the root file object set to a value other than `yes`, see
+below), rather than make up the directories whose file objects are
+missing, with properties of its own choosing. Only a manifest that
+declares the code point ordering and is complete fully determines the
+result, and its internal consistency can be checked while it is
+processed as a stream (see below). For an incomplete manifest the
+properties of the missing directories would be left to the consumer,
+so that different consumers would create different file systems from
+the same manifest.
 
 If file objects are placed in an existing file system or archive
 whose manifest declares an ordering, and they are added to that
@@ -193,6 +202,29 @@ subdirectories immediately follow the file object of the subdirectory
 in tree order: every directory comes before the file objects below it,
 and these immediately follow it.
 
+The rule in the previous paragraph is relaxed only for incomplete
+manifests, i.e. manifests that have the `complete` field of the root
+file object set to `no` or `no-dir` (see below). If `complete` is not
+set or set to `yes`, the manifest MUST list the file object of type
+`dir` of every directory any of its file objects are located in, as
+described above. If `complete` is set to `no-dir`, the manifest MUST
+NOT list any file objects of type `dir` other than the root file
+object, i.e. the file objects of all directories below the root
+directory are missing, for example if the manifest lists files to
+download without recreating the directory tree around them. If
+`complete` is set to `no`, any file objects of any type MAY be missing
+from the manifest, including the file objects of some or all of these
+directories, for example if the manifest only tracks a selection of
+files below a directory tree. All other rules still apply to such a
+manifest: if the file object of a directory is listed, it MUST be
+listed before the file objects below it, and these MUST immediately
+follow it; the file objects below a directory whose file object is
+missing MUST be listed together, without other file objects between
+them; file objects MUST NOT be located below a file object that is not
+of type `dir`; and if the manifest declares the code point ordering,
+its names strictly increase in it. Nothing is known about the
+properties of a directory whose file object is missing.
+
 The `name` field of file objects MUST be uniquely assigned within a
 manifest file.
 
@@ -202,9 +234,22 @@ directory, SHOULD refuse the manifest rather than pick one of the
 conflicting file objects. Otherwise different consumers end up
 disagreeing on what the same manifest describes. Both can be checked
 while reading: misplaced file objects with a stack of the directories
-that are still open, since every directory is listed, and repeated
-names by comparing each name with the previous one if the manifest
-declares the code point ordering.
+that are still open (which, if `complete` is set to `no` or `no-dir`,
+also includes the directories whose file objects are missing, opened
+when the first file object below them is read), and repeated names by
+comparing each name with the previous one if the manifest declares the
+code point ordering. If `complete` is not set or set to `yes`, a
+consumer MUST refuse a manifest in which the file object of a
+directory any of its file objects are located in is missing. If
+`complete` is set to `no-dir`, a consumer MUST refuse a manifest that
+lists a file object of type `dir` other than the root file object.
+
+It is RECOMMENDED that producers of incomplete manifests sort them in
+the code point ordering and declare it. Since the file objects of
+directories may be missing from an incomplete manifest, this allows
+consumers to verify its consistency without additional memory, by
+comparing each name with the previous one. It is RECOMMENDED that
+consumers perform such verification.
 
 If the manifest encodes a GPT partition table, the `name` field MUST
 still be assigned for every file object, even if `gptLabel` is defined
@@ -286,6 +331,7 @@ or about the root directory of the manifest.
         "name" : "…",
         "mediaType" : "application/vnd.uapi.16.manifest",
         "order" : "codepoint",
+        "complete" : "no-dir",
         "features" : [ "…", … ],
         "type" : "reg",
         "size" : 33,
@@ -393,11 +439,51 @@ manifest if it does not hold. If set to `none` (whether explicitly or
 by default), consumers MUST NOT assume any order of the file objects
 within a directory beyond the tree order required above, even if they
 happen to be sorted. No other values are defined at this time,
-consumers MUST treat other values as if the field was set to `none`.
+consumers MUST treat other strings as if the field was set to `none`.
 This field describes the manifest rather than the root directory:
 tools combining manifests MUST NOT compare it between their inputs,
 and MUST set it to `codepoint` on their output only if the output is
 in the code point ordering.
+
+The `complete` field MAY be set on the root file object, and MUST NOT
+be set on any other file object. It declares which file objects of the
+directory tree the manifest describes are listed in it. The following
+values are defined:
+
+* `yes` (the default if the field is not set): the manifest is
+  complete. It lists the file objects of all files in the directory
+  tree it describes, and in particular the file object of every
+  directory any of its file objects are located in, as described above.
+
+* `no-dir`: the manifest lists the file objects of all files in the
+  directory tree it describes that are not directories, but none of
+  the file objects of type `dir` other than the root file object (see
+  above). Nothing is known about the directories, other than that they
+  exist, and that the file objects listed are located in them.
+
+* `no`: the manifest is incomplete. Any file objects other than the
+  root file object MAY be missing from it, regardless of their type:
+  file objects of regular files, of directories (including those any
+  of its listed file objects are located in, see above), of symbolic
+  links, of device nodes, or of any other type alike. A consumer MUST
+  NOT assume that the file objects listed for a directory are all of
+  its entries, nor that a file not listed in the manifest does not
+  exist.
+
+No other values are defined at this time, consumers MUST treat other
+strings as if the field was set to `no`.
+
+The field only covers the file objects listed in the manifest itself.
+The entries of a directory whose `contents` field references a
+sub-manifest are listed only in that sub-manifest, and are not
+considered missing from the enveloping manifest. Every sub-manifest
+declares its own completeness in the `complete` field of its own root
+file object, independently of the enveloping manifest.
+
+Like `order`, this field describes the manifest rather than the root
+directory: tools combining manifests MUST NOT compare it between their
+inputs, and MUST set it on their output to a value that holds for the
+output.
 
 The `features` field (array of strings) MAY be set on the root file
 object, and MUST NOT be set on any other file object. It lists the
@@ -1182,14 +1268,24 @@ object, `dir` file objects that only use the fields `name` and `type`,
 and any number of `reg` file objects – each of which only uses the
 fields `name` and `sha256` – may be mapped to a SHA256SUMS file and
 back. The SHA256SUMS file lists the `reg` file objects in the order of
-the manifest. When mapping a SHA256SUMS file to a manifest, `features`
-is set to `["sha256"]` on the root file object, since a SHA256SUMS
-file records nothing else, and a `dir` file object is added for every
-directory its files are located in, right before the first file
-object below it. This requires the files below every directory to be
-listed together, which sorting them in the code point ordering of
-complete names achieves. If no name contains a slash, the mapping is
-1:1.
+the manifest, and the `dir` file objects are dropped, since a
+SHA256SUMS file cannot encode directories. When mapping a SHA256SUMS
+file to a manifest, `features` is set to `["sha256"]` on the root file
+object, since a SHA256SUMS file records nothing else, and `complete`
+is set to `no`, since the SHA256SUMS format makes no claim about
+whether it lists all files of the directory tree it covers, and the
+file objects of the directories its files are located in are missing
+in any case (see above); no `dir` file objects are added. This
+requires the files below every directory to be listed together, which
+sorting them in the code point ordering of complete names achieves. If
+the SHA256SUMS file lists its files in the code point ordering of
+complete names, `order` is set to `codepoint` (which means the whole
+SHA256SUMS file has to be read before the root file object is
+written). If the manifest contains no file objects other than the root
+file object and file objects of type `reg`, and the root file object
+only carries `mediaType`, `features` set to `["sha256"]`, `complete`
+set to `no`, and `order` set to `codepoint` if and only if the file
+objects are in the code point ordering, the mapping is 1:1.
 
 ## Acquiring a File Remotely
 
