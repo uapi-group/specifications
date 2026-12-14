@@ -542,10 +542,11 @@ is listed, every file object of type `lnk` carries its target as
 the feature also defines what a missing field means. If the feature is
 listed, a file object that does not carry the field is not subject to
 hardlinks, has no extended attributes in the `user` namespace, has no
-file system label, has all partition attribute flags cleared
-(i.e. `gptFlags` is 0), or has the flag cleared (e.g. `readOnly` is
-false), respectively. If it is not listed, nothing is known about
-these properties.
+file system label, has all partition attribute flags cleared except
+for those that follow `readOnly` and the `gptFlag*` fields (see
+below), or has the flag cleared (e.g. `readOnly` is false),
+respectively. If it is not listed, nothing is known about these
+properties.
 
 The order of the values carries no meaning. A value MUST NOT be listed
 twice, and the values SHOULD be sorted in the ordering of strings (see
@@ -734,9 +735,14 @@ Specification](discoverable_partitions_specification.md) (bits 63 and
 generic `readOnly` field instead, see below. If both `gptFlags` and a
 `gptFlag*` field or `readOnly` are set for the same file object, they
 MUST be consistent. For this, a field that is not set counts as set to
-false (or 0 in case of `gptFlags`) if the manifest lists its feature
-(i.e. `gpt-flags`, `gpt-flag-no-auto`, `gpt-flag-grow-file-system` or
-`read-only`, see above).
+false if the manifest lists its feature (i.e. `gpt-flag-no-auto`,
+`gpt-flag-grow-file-system` or `read-only`, see above). If the
+manifest lists the `gpt-flags` feature, and `gptFlags` is not set on a
+file object, it defaults to a value with only those flags set whose
+field is true: bit 63 (0x8000000000000000) if `gptFlagNoAuto` is true,
+bit 60 (0x1000000000000000) if `readOnly` is true, and bit 59
+(0x0800000000000000) if `gptFlagGrowFileSystem` is true. Hence it
+defaults to 0 if none of these fields is true.
 
 The `gpt*Uuid` fields take a UUID, and MUST be formatted as per [RFC
 9562 Section
