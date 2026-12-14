@@ -67,6 +67,10 @@ The following specifications have been accepted by the UAPI group:
 * [UAPI.20 Varlink IPC](specs/varlink.md):
   Describes the Varlink interface definition language and IPC protocol, and its application to AF_UNIX sockets and HTTP.
   ([canonical online location](https://uapi-group.org/specifications/specs/varlink/))
+* [UAPI.21 Checkpoint/Restore Notification](specs/checkpoint_restore_notification.md) (experimental draft):
+  Defines how a process requests a notification before it is checkpointed and after it is restored,
+  and how it reports that it is ready to be checkpointed.
+  ([canonical online location](https://uapi-group.org/specifications/specs/checkpoint_restore_notification/))
 
 ## Work in Progress
 
