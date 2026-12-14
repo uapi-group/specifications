@@ -558,8 +558,13 @@ directory. Tools that compare or combine manifests MUST compare their
 features, as sets, before they compare file objects. If the features
 differ, such a tool MUST either refuse the manifests, or first remove
 the fields of the features that not all of them list from their file
-objects. A tool that combines manifests sets `features` on its output
-accordingly.
+objects. If all of them list `gpt-flags`, such a tool MUST first
+synthesize `gptFlags` on every file object of inode type `reg` that
+does not carry it, with the default value described below, and only
+then remove fields. That default depends on `readOnly`,
+`gptFlagNoAuto` and `gptFlagGrowFileSystem`, which may be among the
+fields removed. A tool that combines manifests sets `features` on its
+output accordingly.
 
 If `name` is not specified the file object stores information about
 the top-level root file object. This file object always comes first
