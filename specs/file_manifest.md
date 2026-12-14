@@ -3,7 +3,7 @@ title: UAPI.16 File Manifest
 category: Concepts
 layout: default
 SPDX-License-Identifier: CC-BY-4.0
-version: 0.1
+version: 0.2
 weight: 16
 aliases:
 - /UAPI.16
@@ -15,6 +15,7 @@ aliases:
 | Version | Changes         |
 |---------|-----------------|
 | 0.1     | Initial Release |
+| 0.2     | <ul><li>Add the `features`, `order` and `complete` fields of the root file object</li><li>Add fields for FAT attributes and the volume serial number, a subset of Linux inode flags, the file system UUID and label, and the `httpHeaders` of contents objects</li><li>Define strings, their ordering, and when two file objects are equivalent</li><li>Limit the size of records and names</li><li>Specify the tree order of file objects and when a manifest may leave some out</li><li>Refuse duplicate keys, keys that only differ from a field by case or are not ASCII, and empty records</li><li>Let a revoked directory revoke everything in it</li><li>Derive the `gptFlags` default from the named flag fields</li><li>Specify what signatures cover, what they do not, and what a key that signs manifests should not sign</li></ul> |
 
 This document describes a textual file manifest format that describes
 a collection of resources (or "blobs"). These resources may
