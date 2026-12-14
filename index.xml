@@ -347,6 +347,10 @@ control is passed to that container, and so on.&lt;/p></description></item><item
  &lt;td>0.1&lt;/td>
  &lt;td>Initial Release&lt;/td>
  &lt;/tr>
+ &lt;tr>
+ &lt;td>0.2&lt;/td>
+ &lt;td>&lt;ul>&lt;li>Add the &lt;code>features&lt;/code>, &lt;code>order&lt;/code> and &lt;code>complete&lt;/code> fields of the root file object&lt;/li>&lt;li>Add fields for FAT attributes and the volume serial number, a subset of Linux inode flags, the file system UUID and label, and the &lt;code>httpHeaders&lt;/code> of contents objects&lt;/li>&lt;li>Define strings, their ordering, and when two file objects are equivalent&lt;/li>&lt;li>Limit the size of records and names&lt;/li>&lt;li>Specify the tree order of file objects and when a manifest may leave some out&lt;/li>&lt;li>Refuse duplicate keys, keys that only differ from a field by case or are not ASCII, and empty records&lt;/li>&lt;li>Let a revoked directory revoke everything in it&lt;/li>&lt;li>Derive the &lt;code>gptFlags&lt;/code> default from the named flag fields&lt;/li>&lt;li>Specify what signatures cover, what they do not, and what a key that signs manifests should not sign&lt;/li>&lt;/ul>&lt;/td>
+ &lt;/tr>
  &lt;/tbody>
 &lt;/table>
 &lt;p>This document describes a textual file manifest format that describes
@@ -356,13 +360,7 @@ particular, it can represent the properties of files arranged in a
 &lt;a href="https://pubs.opengroup.org/onlinepubs/9799919799/">POSIX&lt;/a> file system
 tree as well as partitions in a
 &lt;a href="https://uefi.org/specs/UEFI/2.11/05_GUID_Partition_Table_Format.html">GPT&lt;/a>
-partition table.&lt;/p>
-&lt;p>This manifest file format is inspired by the traditional UNIX
-&lt;a href="https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html">&lt;code>SHA256SUMS&lt;/code>&lt;/a>
-and BSD
-&lt;a href="https://man.freebsd.org/cgi/man.cgi?query=mtree&amp;amp;sektion=5">&lt;code>mtree(5)&lt;/code>&lt;/a>
-file formats, but has various
-additional features, among them:&lt;/p></description></item><item><title>UAPI.18 CLI-Introspection Specification [DRAFT]</title><link>https://uapi-group.org/specifications/specs/cli_introspection/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://uapi-group.org/specifications/specs/cli_introspection/</guid><description>&lt;h1 id="uapi18-the-cli-introspection-specification">UAPI.18 The CLI-Introspection Specification&lt;a class="anchor" href="#uapi18-the-cli-introspection-specification">#&lt;/a>&lt;/h1>
+partition table.&lt;/p></description></item><item><title>UAPI.18 CLI-Introspection Specification [DRAFT]</title><link>https://uapi-group.org/specifications/specs/cli_introspection/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://uapi-group.org/specifications/specs/cli_introspection/</guid><description>&lt;h1 id="uapi18-the-cli-introspection-specification">UAPI.18 The CLI-Introspection Specification&lt;a class="anchor" href="#uapi18-the-cli-introspection-specification">#&lt;/a>&lt;/h1>
 &lt;table>
  &lt;thead>
  &lt;tr>
